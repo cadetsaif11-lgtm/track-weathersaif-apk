@@ -56,7 +56,7 @@ import com.example.ui.theme.LiquidGlassPill
 import com.example.ui.theme.LocalIsDarkTheme
 
 private const val APK_DOWNLOAD_URL =
-    "https://github.com/cadetsaif11-lgtm/weather-track-apk/releases/latest/download/WeatherTrack.apk"
+    "https://github.com/cadetsaif11-lgtm/track-weathersaif-apk/releases/latest/download/WeatherTrack.apk"
 
 @Composable
 fun ProfileCreditsScreen(
