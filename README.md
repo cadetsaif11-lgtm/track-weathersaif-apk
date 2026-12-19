@@ -6,16 +6,22 @@ A minimalist **Liquid Glass** Android weather application built with Kotlin and 
 
 Download and install **WeatherTrack** directly on any Android device using the public links below:
 
-- **Direct APK Download (Latest):**
+- **Latest Release Direct APK Download (`v1.0.0`):**
   https://github.com/cadetsaif11-lgtm/track-weathersaif-apk/releases/latest/download/WeatherTrack.apk
 
-- **Releases Page:**
+- **Pre-Release Direct APK Download (`v1.0.0-pre`):**
+  https://github.com/cadetsaif11-lgtm/track-weathersaif-apk/releases/download/v1.0.0-pre/WeatherTrack.apk
+
+- **Latest Release Portal:**
   https://github.com/cadetsaif11-lgtm/track-weathersaif-apk/releases/latest
+
+- **All Releases (Stable & Pre-Releases):**
+  https://github.com/cadetsaif11-lgtm/track-weathersaif-apk/releases
 
 - **Repository:**
   https://github.com/cadetsaif11-lgtm/track-weathersaif-apk
 
-> **Important:** Make sure a release asset named **`WeatherTrack.apk`** is published under the repository's **Latest** release (either manually via **Releases → Create a new release** or automatically by the included GitHub Actions workflow `.github/workflows/release.yml`).
+> **Important:** Make sure the repository is set to **Public** and that `WeatherTrack.apk` is published on GitHub Releases (automatically created by `.github/workflows/release.yml` on push, or uploaded manually under **Releases → Create a new release**).
 
 ### How to Install on Android
 
@@ -35,13 +41,20 @@ Download and install **WeatherTrack** directly on any Android device using the p
 
 ## Automated Release Workflow
 
-This repository includes `.github/workflows/release.yml`, which builds `WeatherTrack.apk` using Gradle and publishes or updates the **Latest** GitHub Release automatically on every push to a branch, `v*` tag, or manual **Run workflow** dispatch.
+This repository includes `.github/workflows/release.yml`, which automatically builds and verifies `WeatherTrack.apk` (with SHA-256 checksum) and publishes both:
+
+- **Pre-Release** (`v1.0.0-pre`, marked `prerelease: true`)
+- **Latest Release** (`v1.0.0`, marked **Latest**)
+
+on every push to any branch, `v*` tag, or manual **Run workflow** dispatch.
 
 ### Manual Release Option
 
 1. Generate the APK (in Google AI Studio: **Settings → Generate APK**).
 2. Rename the file to **`WeatherTrack.apk`**.
-3. Go to https://github.com/cadetsaif11-lgtm/track-weathersaif-apk/releases/new, set the tag to `v1.0.0`, attach `WeatherTrack.apk`, keep **Set as the latest release** checked, and click **Publish release**.
+3. Open https://github.com/cadetsaif11-lgtm/track-weathersaif-apk/releases/new:
+   - For the **Pre-Release**: tag `v1.0.0-pre`, attach `WeatherTrack.apk`, check **Set as a pre-release**, and click **Publish release**.
+   - For the **Latest Release**: tag `v1.0.0`, attach `WeatherTrack.apk`, check **Set as the latest release**, and click **Publish release**.
 
 ## Developer Credits
 

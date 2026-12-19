@@ -63,13 +63,16 @@ jobs:
         id: tag_info
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.tag }}" ]; then
-            TAG="${{ github.event.inputs.tag }}"
+            BASE_TAG="${{ github.event.inputs.tag }}"
           elif [ "${{ github.ref_type }}" = "tag" ]; then
-            TAG="${{ github.ref_name }}"
+            BASE_TAG="${{ github.ref_name }}"
           else
-            TAG="v1.0.0"
+            BASE_TAG="v1.0.0"
           fi
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          STABLE_TAG="${BASE_TAG%-pre}"
+          PRE_TAG="${STABLE_TAG}-pre"
+          echo "stable_tag=$STABLE_TAG" >> "$GITHUB_OUTPUT"
+          echo "pre_tag=$PRE_TAG" >> "$GITHUB_OUTPUT"
           cp app/build/outputs/apk/debug/app-debug.apk "WeatherTrack.apk"
           test -s "WeatherTrack.apk"
           ls -lh "WeatherTrack.apk"
@@ -83,11 +86,26 @@ jobs:
             WeatherTrack.apk
             WeatherTrack.apk.sha256
 
-      - name: Create or Update GitHub Release
+      - name: Create or Update Pre-Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ steps.tag_info.outputs.tag }}
-          name: WeatherTrack ${{ steps.tag_info.outputs.tag }}
+          tag_name: ${{ steps.tag_info.outputs.pre_tag }}
+          name: WeatherTrack ${{ steps.tag_info.outputs.pre_tag }} (Pre-Release)
+          prerelease: true
+          make_latest: "false"
+          generate_release_notes: true
+          files: |
+            WeatherTrack.apk
+            WeatherTrack.apk.sha256
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create or Update Latest Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.tag_info.outputs.stable_tag }}
+          name: WeatherTrack ${{ steps.tag_info.outputs.stable_tag }}
+          prerelease: false
           make_latest: "true"
           generate_release_notes: true
           files: |
